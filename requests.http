@@ -1,0 +1,23 @@
+GET http://localhost:5282/api/users
+###
+GET http://localhost:5282/api/users/1
+###
+POST http://localhost:5282/api/users
+Content-Type: application/json
+
+{
+  "name": "Charlie",
+  "email": "charlie@example.com"
+}
+
+###
+PUT http://localhost:5282/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Alice Updated",
+  "email": "alice.updated@example.com"
+}
+
+###
+DELETE http://localhost:5282/api/users/1
