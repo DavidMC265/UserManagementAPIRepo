@@ -15,8 +15,13 @@ namespace UserApi.Controllers
 
         // GET: api/users
         [HttpGet]
-        public ActionResult<IEnumerable<User>> GetUsers()
+        public IActionResult GetUsers()
         {
+            if (users == null || users.Count == 0)
+            {
+                return Ok(new { message = "No users found.", data = users});
+            }
+
             return Ok(users);
         }
 
@@ -35,6 +40,12 @@ namespace UserApi.Controllers
         [HttpPost]
         public ActionResult<User> CreateUser(User newUser)
         {
+            if (string.IsNullOrWhiteSpace(newUser.Email))
+                return BadRequest("User email is required.");
+
+            if (string.IsNullOrWhiteSpace(newUser.Name))
+                return BadRequest("User name is required.");
+
             newUser.Id = users.Max(u => u.Id) + 1;
             users.Add(newUser);
             return CreatedAtAction(nameof(GetUser), new { id = newUser.Id }, newUser);
@@ -47,6 +58,9 @@ namespace UserApi.Controllers
             var user = users.FirstOrDefault(u => u.Id == id);
             if (user == null)
                 return NotFound();
+
+            if (string.IsNullOrWhiteSpace(updatedUser.Email))
+                return BadRequest("User email is required.");
 
             user.Name = updatedUser.Name;
             user.Email = updatedUser.Email;

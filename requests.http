@@ -1,4 +1,8 @@
 GET http://localhost:5282/api/users
+Authorization: my-secret-token
+###
+GET http://localhost:5282/api/products
+Authorization: my-secret-token
 ###
 GET http://localhost:5282/api/users/1
 ###
